@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "title": "Financial firms warned after credential phishing campaign targets VPN portals",
+    "source": "ThreatWire Labs",
+    "published_at": "2026-04-20T10:15:00Z",
+    "content": "Researchers observed a phishing campaign using spoofed IT helpdesk emails and urgent action required messaging. Victims were directed to a fake login page designed to capture VPN credential data."
+  },
+  {
+    "id": 2,
+    "title": "Manufacturing network disrupted by ransomware operators deleting shadow copies",
+    "source": "SOC Monitor",
+    "published_at": "2026-04-21T07:30:00Z",
+    "content": "Incident responders reported encrypted files across the manufacturing environment after attackers ran vssadmin delete shadows and dropped a ransom note demanding bitcoin payment for a decryption key."
+  },
+  {
+    "id": 3,
+    "title": "Unpatched edge appliance exploited in active zero-day intrusion wave",
+    "source": "BlueShield Intel",
+    "published_at": "2026-04-22T14:05:00Z",
+    "content": "A newly disclosed zero-day enabled remote code execution against internet-facing appliances. Analysts confirmed active exploitation and post-compromise payload delivery against unpatched systems."
+  },
+  {
+    "id": 4,
+    "title": "Retail platform investigates possible customer records exfiltration",
+    "source": "Breach Brief",
+    "published_at": "2026-04-23T09:00:00Z",
+    "content": "Security teams are investigating a possible data leak after detecting unusual outbound transfers from a database server holding customer records and payment metadata."
+  }
+]

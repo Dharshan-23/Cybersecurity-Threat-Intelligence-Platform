@@ -1,0 +1,119 @@
+{
+  "threat_rules": {
+    "Phishing": {
+      "keywords": {
+        "urgent action required": { "weight": 5, "reason": "Common social engineering pressure phrase." },
+        "verify your account": { "weight": 4, "reason": "Account verification bait is often used in phishing emails." },
+        "credential": { "weight": 3, "reason": "Credential targeting strongly indicates phishing or account abuse." },
+        "spoofed": { "weight": 3, "reason": "Sender spoofing is a phishing signal." },
+        "login page": { "weight": 4, "reason": "Fake login portals are commonly used to harvest passwords." }
+      }
+    },
+    "Malware": {
+      "keywords": {
+        "trojan": { "weight": 4, "reason": "Trojan delivery is a classic malware indicator." },
+        "payload": { "weight": 3, "reason": "Malicious payload references suggest malware execution." },
+        "dropper": { "weight": 5, "reason": "Droppers are often the first stage of malware infection." },
+        "powershell": { "weight": 3, "reason": "Abused scripting engines are often used to launch malware." },
+        "backdoor": { "weight": 4, "reason": "Backdoor access implies malware persistence." }
+      }
+    },
+    "Ransomware": {
+      "keywords": {
+        "encrypted files": { "weight": 5, "reason": "Unexpected file encryption is a major ransomware signal." },
+        "ransom note": { "weight": 6, "reason": "Ransom notes directly indicate extortion malware." },
+        "bitcoin payment": { "weight": 5, "reason": "Cryptocurrency demands are common in ransomware campaigns." },
+        "decryption key": { "weight": 5, "reason": "Recovery key demands strongly map to ransomware." }
+      }
+    },
+    "Data Breach": {
+      "keywords": {
+        "data leak": { "weight": 5, "reason": "Leak language suggests exfiltration or exposure." },
+        "database dump": { "weight": 5, "reason": "Database dumps indicate large-scale data exposure." },
+        "exfiltration": { "weight": 5, "reason": "Exfiltration is a direct breach indicator." },
+        "customer records": { "weight": 4, "reason": "Sensitive record exposure points to a breach." }
+      }
+    },
+    "DDoS": {
+      "keywords": {
+        "traffic spike": { "weight": 4, "reason": "Sudden abnormal traffic is consistent with DDoS." },
+        "botnet": { "weight": 4, "reason": "Botnets are commonly used for volumetric attacks." },
+        "service disruption": { "weight": 4, "reason": "Availability impacts often accompany denial-of-service attacks." },
+        "flood": { "weight": 3, "reason": "Flooding traffic is a core DDoS tactic." }
+      }
+    },
+    "Insider Threat": {
+      "keywords": {
+        "privileged access": { "weight": 4, "reason": "Abuse of high privileges may indicate insider risk." },
+        "unauthorized copy": { "weight": 5, "reason": "Unauthorized copying of sensitive files is suspicious." },
+        "internal actor": { "weight": 4, "reason": "Explicit mention of an internal actor suggests insider threat." },
+        "usb transfer": { "weight": 4, "reason": "Unapproved removable media usage can indicate data theft." }
+      }
+    },
+    "Vulnerability Exploit": {
+      "keywords": {
+        "remote code execution": { "weight": 5, "reason": "RCE exploitation is a critical intrusion path." },
+        "zero-day": { "weight": 6, "reason": "Zero-day exploitation implies active abuse of an unknown flaw." },
+        "exploit chain": { "weight": 5, "reason": "Multiple chained vulnerabilities suggest active exploitation." },
+        "unpatched": { "weight": 3, "reason": "Unpatched exposure increases exploit likelihood." }
+      }
+    },
+    "Credential Attack": {
+      "keywords": {
+        "password spray": { "weight": 5, "reason": "Password spraying is a known credential attack pattern." },
+        "brute force": { "weight": 4, "reason": "Repeated login guessing suggests credential abuse." },
+        "failed login": { "weight": 4, "reason": "Authentication failures can indicate account attacks." },
+        "mfa fatigue": { "weight": 5, "reason": "Push fatigue is a social engineering-based credential attack." }
+      }
+    }
+  },
+  "severity_terms": {
+    "Medium": ["multiple victims", "persistent", "suspicious", "unauthorized", "sensitive"],
+    "High": ["compromised", "lateral movement", "domain admin", "privilege escalation", "outage", "impact"],
+    "Critical": ["active exploitation", "critical infrastructure", "widespread", "ransom", "exfiltration", "destructive"]
+  },
+  "log_patterns": [
+    {
+      "regex": "failed password|authentication failure|login failed",
+      "category": "Credential Attack",
+      "weight": 4,
+      "reason": "Repeated authentication failures indicate brute force or password spraying."
+    },
+    {
+      "regex": "powershell.+encodedcommand|invoke-webrequest|downloadstring",
+      "category": "Malware",
+      "weight": 5,
+      "reason": "Obfuscated PowerShell or scripted downloads are strong malware delivery indicators."
+    },
+    {
+      "regex": "vssadmin delete shadows|bcdedit|wbadmin",
+      "category": "Ransomware",
+      "weight": 6,
+      "reason": "Backup deletion commands are frequently used before ransomware encryption."
+    },
+    {
+      "regex": "mimikatz|lsass|sekurlsa",
+      "category": "Credential Attack",
+      "weight": 5,
+      "reason": "Credential dumping activity suggests account compromise."
+    },
+    {
+      "regex": "connection to|outbound to|dns query",
+      "category": "Data Breach",
+      "weight": 3,
+      "reason": "Unexpected outbound activity may indicate command-and-control or exfiltration."
+    },
+    {
+      "regex": "new admin user|added to administrators|sudo: session opened",
+      "category": "Insider Threat",
+      "weight": 4,
+      "reason": "Privilege changes can indicate abuse or escalation."
+    }
+  ],
+  "chat_knowledge": {
+    "phishing": "Phishing is a social engineering attack that tricks people into revealing credentials, installing malware, or approving fraudulent actions. Watch for spoofed senders, urgent language, fake login pages, and mismatched links.",
+    "ransomware": "Ransomware is malware that encrypts or steals data and then extorts the victim. Immediate priorities are isolation, containment, backup validation, and scoping lateral movement.",
+    "malware": "Malware is any malicious software designed to disrupt systems, steal data, or maintain unauthorized access. Common forms include trojans, worms, spyware, droppers, and backdoors.",
+    "ddos": "A DDoS attack overwhelms a service with malicious traffic from many sources, often botnets. Response usually involves upstream filtering, rate limiting, and edge mitigation."
+  }
+}

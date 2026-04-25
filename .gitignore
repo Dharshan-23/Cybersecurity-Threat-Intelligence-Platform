@@ -1,0 +1,15 @@
+frontend/node_modules/
+frontend/dist/
+backend/__pycache__/
+backend/services/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.DS_Store
+Thumbs.db
+.env
+.venv/
+venv/
+artifacts/
+tmp/
+*.log

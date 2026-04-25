@@ -1,0 +1,18 @@
+### Analyze free text
+POST http://localhost:8000/analyze
+Content-Type: application/json
+
+{
+  "text": "Urgent action required: verify your account on the new login page to avoid mailbox suspension. Security teams suspect sender spoofing and credential theft."
+}
+
+### Analyze logs
+POST http://localhost:8000/logs
+Content-Type: application/json
+
+{
+  "logs": "Apr 24 09:11:22 vpn01 failed password for admin from 185.23.1.99\nApr 24 09:11:28 vpn01 failed password for admin from 185.23.1.99\nApr 24 09:12:10 winhost powershell -EncodedCommand SQBFAFgA"
+}
+
+### Feed
+GET http://localhost:8000/feed

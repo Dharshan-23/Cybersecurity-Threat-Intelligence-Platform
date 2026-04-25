@@ -1,0 +1,17 @@
+[
+  {
+    "id": "ALT-1001",
+    "title": "Spoofed Microsoft 365 login lure",
+    "description": "Users received an email marked urgent action required that redirected them to a fake login page to verify your account and harvest credentials."
+  },
+  {
+    "id": "ALT-1002",
+    "title": "Ransomware pre-encryption activity",
+    "description": "EDR telemetry shows vssadmin delete shadows, encrypted files, and a ransom note on two Windows servers handling finance data."
+  },
+  {
+    "id": "ALT-1003",
+    "title": "Possible password spray against VPN",
+    "description": "Multiple failed login attempts were detected against the VPN gateway from a rotating set of IP addresses indicating a password spray attempt."
+  }
+]
