@@ -1,0 +1,25 @@
+cd C:\Users\renuk\OneDrive\Desktop\nlp
+C:\Users\renuk\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -m uvicorn backend.main:app --reload --host 0.0.0.0 --port 8000
+
+
+
+cd C:\Users\renuk\OneDrive\Desktop\nlp\frontend
+cmd /c npm run dev
+
+
+
+
+
+Then open:
+
+Website: http://localhost:5173
+API docs: http://localhost:8000/docs
+If npm run dev fails because dependencies are missing, run this once in frontend/:
+
+
+
+
+
+
+
+cmd /c npm install

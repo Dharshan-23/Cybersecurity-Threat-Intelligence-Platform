@@ -39,8 +39,8 @@ api/        Sample API request file
 ### 1. Clone the repository
 
 ```bash
-git clone <your-repository-url>
-cd <repository-folder>
+git clone https://github.com/Dharshan-23/Cybersecurity-Threat-Intelligence-Platform.git
+cd Cybersecurity-Threat-Intelligence-Platform
 ```
 
 ### 2. Start the backend
